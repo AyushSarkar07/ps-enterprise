@@ -1,0 +1,12 @@
+node_modules
+.next
+.env*.local
+.env
+reports/
+*.tsbuildinfo
+next-env.d.ts
+# Source spreadsheets contain business data; keep them out of the repository.
+*.xls
+*.xlsx
+.vercel
+.env*

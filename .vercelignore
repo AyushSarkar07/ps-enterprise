@@ -1,0 +1,12 @@
+# Never upload secrets, business spreadsheets or local reports. Paths are anchored to the project root.
+.env*
+!.env.example
+/reports/
+*.xls
+*.xlsx
+/node_modules
+/.next
+/tests/
+/supabase/
+/scripts/
+/docs/
