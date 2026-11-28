@@ -3,6 +3,11 @@ import type { NextConfig } from 'next'
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   serverExternalPackages: ['@react-pdf/renderer'],
+  // pdfkit loads its built-in fonts (Helvetica etc.) by computed path, which file tracing misses,
+  // so the vacancy PDF failed on Vercel with "Cannot find module .../standard-fonts/Helvetica.cjs".
+  outputFileTracingIncludes: {
+    '/availability/pdf': ['./node_modules/pdfkit/js/standard-fonts/**', './node_modules/@react-pdf/pdfkit/**'],
+  },
   async headers() {
     return [{
       source: '/:path*',
