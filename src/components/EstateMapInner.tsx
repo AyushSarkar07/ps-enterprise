@@ -24,7 +24,9 @@ export default function EstateMapInner({ points }: { points: MapPoint[] }) {
   return (
     <MapContainer center={[26.72, 88.43]} zoom={9} scrollWheelZoom className="h-full w-full">
       <TileLayer attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-        url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png" />
+        url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
+        // OSM refuses tiles without a Referer, and the app's Referrer-Policy (same-origin) strips it.
+        referrerPolicy="strict-origin-when-cross-origin" />
       <Fit points={points} />
       {points.map((p) => (
         <CircleMarker key={p.id} center={[Number(p.latitude), Number(p.longitude)]} radius={6}
