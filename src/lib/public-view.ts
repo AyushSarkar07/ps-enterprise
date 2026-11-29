@@ -8,13 +8,13 @@ export function isPublicView(): boolean {
 }
 
 export function viewerEmail(): string | undefined {
-  return process.env.PUBLIC_VIEWER_EMAIL
+  return process.env.VIEWER_EMAIL
 }
 
 /** The viewer's sign-in, held only in server-side env vars. */
 export function viewerCredentials() {
-  const email = process.env.PUBLIC_VIEWER_EMAIL
-  const password = process.env.PUBLIC_VIEWER_PASSWORD
-  if (!email || !password) throw new Error('PUBLIC_VIEW needs PUBLIC_VIEWER_EMAIL and PUBLIC_VIEWER_PASSWORD')
+  const email = process.env.VIEWER_EMAIL
+  const password = process.env.VIEWER_PASSWORD
+  if (!email || !password) throw new Error('PUBLIC_VIEW needs VIEWER_EMAIL and VIEWER_PASSWORD')
   return { email, password }
 }
