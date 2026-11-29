@@ -1,4 +1,5 @@
 import { Hills, Mark } from '@/components/Brand'
+import { isPublicView } from '@/lib/public-view'
 import { LoginForm } from './LoginForm'
 
 export const metadata = { title: 'Sign in' }
@@ -31,7 +32,9 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
           <p className="mt-1 mb-6 text-[13px] text-muted">Use the mobile number the owner registered for you. We&apos;ll text a 6-digit code.</p>
           {inactive && <p className="mb-3 rounded-md bg-orange-50 px-2.5 py-2 text-[13px] text-st-flex">Your account is not active. Ask the owner to enable it.</p>}
           <div className="card p-5"><LoginForm /></div>
-          <p className="mt-6 text-center text-[12px] text-muted">Only for P.S. Enterprise staff.</p>
+          {isPublicView()
+            ? <p className="mt-6 text-center text-[13px]"><a href="/" className="font-medium text-brand hover:underline">Browse without signing in (read-only) →</a></p>
+            : <p className="mt-6 text-center text-[12px] text-muted">Only for P.S. Enterprise staff.</p>}
         </div>
       </div>
     </div>

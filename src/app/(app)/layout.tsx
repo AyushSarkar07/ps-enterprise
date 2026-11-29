@@ -1,6 +1,7 @@
 import { redirect } from 'next/navigation'
 import { Shell } from '@/components/Shell'
 import { NAV, type NavCount } from '@/lib/nav'
+import { isPublicView } from '@/lib/public-view'
 import { getSession } from '@/lib/session'
 import { getWorkload } from '@/lib/summary'
 
@@ -27,7 +28,8 @@ export default async function AppLayout({ children }: { children: React.ReactNod
   counts['/landlords'] = { n: w.landlords, tone: 'neutral', hint: `${n(w.landlords)} landlords` }
 
   return (
-    <Shell nav={NAV.filter((i) => session.can(i.perm))} counts={counts} user={{ name: session.name, role: session.roleLabel }}>
+    <Shell nav={NAV.filter((i) => session.can(i.perm))} counts={counts} user={{ name: session.name, role: session.roleLabel }}
+      viewer={isPublicView() && session.name === 'Public viewer' && session.roleKey === 'view_only'}>
       {children}
     </Shell>
   )

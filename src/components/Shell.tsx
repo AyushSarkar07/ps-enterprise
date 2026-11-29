@@ -6,8 +6,8 @@ import { useState } from 'react'
 import type { NavCount, NavIcon, NavItem } from '@/lib/nav'
 import { Hills, Mark } from './Brand'
 
-export function Shell({ nav, counts, user, children }: {
-  nav: NavItem[]; counts: Record<string, NavCount>; user: { name: string; role: string }; children: React.ReactNode
+export function Shell({ nav, counts, user, viewer = false, children }: {
+  nav: NavItem[]; counts: Record<string, NavCount>; user: { name: string; role: string }; viewer?: boolean; children: React.ReactNode
 }) {
   const path = usePathname()
   const [open, setOpen] = useState(false)
@@ -49,7 +49,7 @@ export function Shell({ nav, counts, user, children }: {
         <Brand />
         <div className="relative z-10 flex-1 overflow-y-auto">{links}</div>
         <Hills className="pointer-events-none h-16 w-full shrink-0" />
-        <div className="relative z-10 bg-[#0f2e2b]"><UserBox user={user} /></div>
+        <div className="relative z-10 bg-[#0f2e2b]"><UserBox user={user} viewer={viewer} /></div>
       </aside>
 
       <header className="sticky top-0 z-[1000] flex h-[52px] items-center justify-between bg-rail px-4 md:hidden">
@@ -61,7 +61,7 @@ export function Shell({ nav, counts, user, children }: {
       {open && (
         <div className="fixed inset-x-0 top-[52px] bottom-0 z-[1000] flex flex-col overflow-y-auto bg-rail md:hidden">
           <div className="flex-1">{links}</div>
-          <UserBox user={user} />
+          <UserBox user={user} viewer={viewer} />
         </div>
       )}
 
@@ -100,7 +100,7 @@ function Brand({ compact }: { compact?: boolean }) {
   )
 }
 
-function UserBox({ user }: { user: { name: string; role: string } }) {
+function UserBox({ user, viewer }: { user: { name: string; role: string }; viewer: boolean }) {
   const initials = user.name.split(/\s+/).map((w) => w[0]).join('').slice(0, 2).toUpperCase()
   return (
     <div className="flex items-center gap-2.5 border-t border-white/10 px-5 py-3.5 text-[12px]">
@@ -109,9 +109,13 @@ function UserBox({ user }: { user: { name: string; role: string } }) {
         <div className="truncate font-medium text-white">{user.name}</div>
         <div className="text-rail-ink/70">{user.role}</div>
       </div>
-      <form action="/auth/signout" method="post">
-        <button className="rounded px-2 py-1 text-rail-ink hover:bg-white/10 hover:text-white">Sign out</button>
-      </form>
+      {viewer ? (
+        <Link href="/login" className="rounded bg-accent px-2 py-1 font-semibold text-rail hover:brightness-110">Staff sign in</Link>
+      ) : (
+        <form action="/auth/signout" method="post">
+          <button className="rounded px-2 py-1 text-rail-ink hover:bg-white/10 hover:text-white">Sign out</button>
+        </form>
+      )}
     </div>
   )
 }
