@@ -4,6 +4,10 @@ import { isPublicView, viewerCredentials, viewerEmail } from '@/lib/public-view'
 
 // Refreshes the Supabase session cookie on every request and sends signed-out users to /login.
 export async function middleware(request: NextRequest) {
+  // The front page comes first: open to everyone, no sign-in. Enter (/enter) remembers it was seen.
+  const path = request.nextUrl.pathname
+  if (path === '/welcome' || path === '/enter') return NextResponse.next({ request })
+  if (path === '/' && !request.cookies.has('ps_entered')) return NextResponse.redirect(new URL('/welcome', request.url))
   let response = NextResponse.next({ request })
   const supabase = createServerClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!, {
     cookies: {
