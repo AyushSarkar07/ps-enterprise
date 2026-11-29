@@ -2,13 +2,12 @@
 import 'leaflet/dist/leaflet.css'
 import Link from 'next/link'
 import { CircleMarker, MapContainer, Popup, TileLayer, useMap } from 'react-leaflet'
+import { STATUS_COLOR } from './ui'
 import { useEffect } from 'react'
 import { STATUS_LABEL } from '@/lib/format'
 import type { MapPoint } from './EstateMapLoader'
 
-const COLOR: Record<string, string> = {
-  available: '#1a7f37', partly_booked: '#0969da', booked: '#3b4a5e', disputed: '#cf222e', maintenance: '#9a6700', construction: '#6e7781',
-}
+const COLOR = STATUS_COLOR // same fills as the legend and the dashboard
 
 function Fit({ points }: { points: MapPoint[] }) {
   const map = useMap()
